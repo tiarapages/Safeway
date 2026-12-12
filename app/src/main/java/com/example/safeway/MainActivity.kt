@@ -219,13 +219,19 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
         rootContainer = findViewById(R.id.rootContainer)
 
         ViewCompat.setOnApplyWindowInsetsListener(rootContainer) { _, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val statusBars = insets.getInsets(WindowInsetsCompat.Type.statusBars())
+            val navBars = insets.getInsets(WindowInsetsCompat.Type.navigationBars())
             val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
-            val barsChanged = topInsetPx != bars.top || bottomInsetPx != bars.bottom
-            topInsetPx = bars.top
-            bottomInsetPx = bars.bottom
+
+            if (statusBars.top > 0) {
+                topInsetPx = statusBars.top
+            }
+            if (ime.bottom == 0 && navBars.bottom > 0) {
+                bottomInsetPx = navBars.bottom
+            }
             imeInsetPx = ime.bottom
-            if (barsChanged) rebuildShell() else applyInsetPadding()
+
+            applyInsetPadding()
             insets
         }
 
